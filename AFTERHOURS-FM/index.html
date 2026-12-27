@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16090e">
+<title>AFTERHOURS FM — Your mood. Your lore. Your soundtrack.</title>
+<style>
+:root{--bg:#10070b;--panel:#1a0b12;--panel2:#241019;--line:#512636;--cherry:#9f2345;--pink:#f08aa6;--chrome:#e8dfe3;--muted:#b79ba5;--white:#fff8fa;--green:#b8f2d1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#451326 0,transparent 32%),radial-gradient(ellipse at 0% 35%,#280d19 0,transparent 32%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #ffffff12}.brand{font-weight:950;letter-spacing:2.5px;font-size:18px}.brand span{color:var(--pink)}.live{font-size:11px;letter-spacing:2px;color:var(--green);border:1px solid #b8f2d144;border-radius:100px;padding:8px 11px}.hero{padding:58px 0 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}.eyebrow{color:var(--pink);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(44px,7vw,86px);line-height:.92;letter-spacing:-4px;margin:17px 0 18px;font-weight:950}.hero h1 em{font-style:normal;background:linear-gradient(100deg,#fff,#ef9db5 48%,#8b8b98 75%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#d1b9c2;max-width:560px;line-height:1.7}.hero-art{position:relative;min-height:270px;border:1px solid #a9546d66;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#3d1021,#16090f 60%,#35101e);display:flex;align-items:center;justify-content:center;box-shadow:0 22px 80px #0006}.disc{width:205px;height:205px;border-radius:50%;background:repeating-radial-gradient(circle at center,#160c12 0 3px,#38313a 4px 5px,#10080d 6px 9px);border:2px solid #c8bfc8;box-shadow:0 0 45px #e85b8340;display:grid;place-items:center;animation:spin 18s linear infinite}.disc:before{content:"";width:74px;height:74px;border-radius:50%;background:linear-gradient(145deg,#f1c2ce,#9d2548 45%,#191017);border:2px solid #e8dfe3}.disc:after{content:"AFM";position:absolute;font-weight:1000;font-size:17px;color:#250b15}@keyframes spin{to{transform:rotate(360deg)}}.sticker{position:absolute;background:#f5dce5;color:#310b19;padding:10px 14px;border-radius:9px;font-size:11px;font-weight:900;letter-spacing:1px;box-shadow:0 10px 24px #0004}.s1{top:22px;left:18px;transform:rotate(-8deg)}.s2{bottom:24px;right:18px;transform:rotate(7deg)}.spark{position:absolute;color:#f3a0b8;font-size:25px}.sp1{top:70px;right:35px}.sp2{bottom:68px;left:35px}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:28px 0 16px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.7px}.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:100px;padding:8px 12px;color:#e8cbd4;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.panel{background:linear-gradient(145deg,#1b0b12e8,#16090f);border:1px solid var(--line);border-radius:20px;padding:22px}.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}.field label{display:block;color:#d8b8c3;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;margin:0 0 9px;font-weight:800}.field select,.field input[type=search]{width:100%;background:#10070c;color:var(--white);border:1px solid #694052;border-radius:11px;padding:13px;outline:none}.field select:focus,.field input:focus{border-color:var(--pink)}.range-row{display:flex;align-items:center;gap:12px}.range-row input{width:100%;accent-color:var(--pink)}.range-val{font-size:12px;color:var(--pink);min-width:34px}.mood-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.mood-chip{border:1px solid #603043;color:#e7c8d2;background:#1c0b13;border-radius:100px;padding:9px 12px;font-size:12px;transition:.2s}.mood-chip:hover,.mood-chip.active{background:#8e2140;border-color:#f0a0b6;color:white;box-shadow:0 0 20px #9f234533}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:1px solid #9f4a63;border-radius:11px;padding:11px 16px;background:#8e2140;color:white;font-weight:800;font-size:12px;letter-spacing:.4px}.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.btn.secondary{background:#211019;border-color:#5c3342;color:#f3dce4}.btn.ghost{background:transparent;border-color:#512636;color:#d8b8c3}
+.results-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 15px}.results-top h2{font-size:24px;margin:0}.results-top small{color:var(--muted)}.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.track{position:relative;overflow:hidden;background:linear-gradient(160deg,#27101b,#180b12);border:1px solid #512636;border-radius:18px;padding:16px;transition:.2s}.track:hover{transform:translateY(-3px);border-color:#b45b76;box-shadow:0 15px 35px #0003}.cover{height:142px;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:15px;background:var(--cover,linear-gradient(135deg,#68142f,#1a0a12))}.cover:before{content:"";position:absolute;width:110px;height:110px;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 14px #ffffff0a,0 0 0 28px #ffffff08,0 0 0 42px #ffffff05}.cover .cover-letter{font-size:35px;font-weight:1000;letter-spacing:-2px;text-shadow:0 5px 25px #0008}.cover .cover-tag{position:absolute;bottom:10px;left:11px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#fff9}.track-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.track h3{font-size:17px;margin:0 0 5px;line-height:1.2}.artist{font-size:12px;color:#c8aab5}.genre{font-size:9px;letter-spacing:1px;border:1px solid #754052;color:#efb8c8;padding:5px 7px;border-radius:6px;white-space:nowrap}.match{margin:13px 0 12px;display:flex;align-items:center;gap:9px;color:#d8bac4;font-size:11px}.bar{height:4px;border-radius:10px;background:#ffffff16;flex:1;overflow:hidden}.bar span{height:100%;display:block;background:linear-gradient(90deg,#8d2442,#f09bb2);border-radius:10px}.track-actions{display:flex;gap:7px}.track-actions .btn{flex:1;padding:9px 7px;font-size:11px;text-align:center;text-decoration:none}.heart{width:36px;min-width:36px;padding:8px!important}.empty{grid-column:1/-1;border:1px dashed #674051;border-radius:16px;padding:35px;text-align:center;color:var(--muted)}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:34px 0}.mini-panel{border:1px solid var(--line);background:#190a11c9;border-radius:18px;padding:20px}.mini-panel h3{margin:0 0 7px;font-size:18px}.mini-panel p{font-size:12px;color:var(--muted);line-height:1.6}.favorite-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}.fav{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff05;border:1px solid #ffffff0c;border-radius:10px;padding:10px 12px;font-size:12px}.fav button{border:0;background:transparent;color:var(--pink);font-size:17px}.share-card{background:linear-gradient(135deg,#5a142d,#180a12 68%);border:1px solid #a34c66;border-radius:13px;padding:17px;margin-top:12px}.share-card strong{font-size:22px;display:block;margin:6px 0}.share-card span{font-size:10px;letter-spacing:2px;color:#f1a5ba}.footer{border-top:1px solid #ffffff12;padding:24px 0 35px;color:#9d808b;font-size:11px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#f5dce5;color:#300c19;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:0 10px 35px #0007;z-index:99;display:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:230px}.controls{grid-template-columns:1fr}.tracks{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.hero h1{letter-spacing:-2.5px}}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}.tracks{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.topbar{padding:17px 0}.hero h1{font-size:54px}.track .cover{height:175px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">AFTERHOURS<span>FM</span> ✦</div>
+    <div class="live">● YOUR PERSONAL FREQUENCY</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">YOUR MOOD. YOUR LORE. YOUR SOUNDTRACK.</div>
+      <h1>MAKE IT<br><em>A WHOLE</em><br>FEELING.</h1>
+      <p>For the midnight overthinkers, the delulu romantics, the villain-era icons and everyone living life like it has a soundtrack. Find your next sonic obsession.</p>
+      <div class="actions">
+        <button class="btn" onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">FIND MY SOUNDTRACK ↘</button>
+        <button class="btn secondary" onclick="setRandomMood()">SURPRISE MY LORE ✦</button>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Animated vinyl record artwork">
+      <span class="sticker s1">SIDE A: YOUR LORE</span><div class="disc"></div><span class="sticker s2">NO SKIPS ALLOWED*</span><span class="spark sp1">✦</span><span class="spark sp2">✧</span>
+    </div>
+  </section>
+
+  <section id="discover">
+    <div class="section-head"><div><div class="eyebrow">01 / SET YOUR FREQUENCY</div><h2>What's the plot tonight?</h2><p>Choose a mood. We'll find the soundtrack.</p></div><span class="pill">MOOD-BASED DISCOVERY</span></div>
+    <div class="panel">
+      <div class="controls">
+        <div class="field"><label for="mood">Your current lore</label><select id="mood" onchange="renderTracks()">
+          <option>Midnight drive</option><option>Villain era</option><option>Delulu in love</option><option>Healing era</option><option>Main character</option><option>Gym rage</option><option>Soft girl hours</option><option>Cry in the club</option><option>Choose my own vibe</option>
+        </select></div>
+        <div class="field"><label for="genre">Genre of the moment</label><select id="genre" onchange="renderTracks()"><option>All genres</option></select></div>
+        <div class="field"><label for="energy">Energy level <span id="energyText" style="color:var(--pink)">Any</span></label><div class="range-row"><span style="font-size:11px;color:var(--muted)">CHILL</span><input id="energy" type="range" min="0" max="100" value="55" oninput="document.getElementById('energyText').textContent=this.value+'%';renderTracks()"><span style="font-size:11px;color:var(--muted)">FERAL</span></div></div>
+      </div>
+      <div class="mood-grid" id="moodChips"></div>
+      <div class="actions"><button class="btn" onclick="renderTracks()">GENERATE MY MIX ✦</button><button class="btn secondary" onclick="setRandomMood()">I'M FEELING RANDOM</button><button class="btn ghost" onclick="resetFilters()">RESET</button></div>
+    </div>
+  </section>
+
+  <div class="results-top"><div><div class="eyebrow">02 / YOUR PERSONAL MIX</div><h2 id="mixTitle">Midnight drive, after dark.</h2><small id="mixSub">A soundtrack for the current chapter.</small></div><span class="pill" id="resultCount">0 TRACKS</span></div>
+  <section class="tracks" id="tracks"></section>
+
+  <section class="lower">
+    <div class="mini-panel">
+      <div class="eyebrow">03 / YOUR ROTATION</div><h3>Saved for the plot ♡</h3><p>Your favorites stay saved in this browser on this device.</p>
+      <div id="favorites" class="favorite-list"></div>
+    </div>
+    <div class="mini-panel">
+      <div class="eyebrow">04 / MAKE IT SHAREABLE</div><h3>Your current era, in one card.</h3><p>Generate a tiny mood card you can copy into a group chat or post as your status.</p>
+      <div class="share-card" id="shareCard"><span>AFTERHOURS FM / MOOD REPORT</span><strong id="shareMood">MIDNIGHT DRIVE</strong><div id="shareText" style="font-size:12px;color:#e9cbd5">Streetlights, soft thoughts, main-character energy.</div></div>
+      <div class="actions"><button class="btn" onclick="copyMood()">COPY MY VIBE ↗</button></div>
+    </div>
+  </section>
+  <footer class="footer"><span>AFTERHOURS FM © 2026 · MADE FOR THE PLOT.</span><span>DEMO MUSIC CATALOG · DISCOVERY LINKS OPEN EXTERNAL SEARCH</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const songs=[
+ {title:"Blinding Lights",artist:"The Weeknd",genre:"Pop",energy:.88,dance:.81,valence:.70,acoustic:.02,tag:"neon nights",color:"linear-gradient(135deg,#7e173b,#e65a79,#230b1b)"},
+ {title:"Sweater Weather",artist:"The Neighbourhood",genre:"Alternative",energy:.62,dance:.61,valence:.40,acoustic:.05,tag:"late-night yearning",color:"linear-gradient(135deg,#28333b,#7c283f,#0c0e14)"},
+ {title:"Snooze",artist:"SZA",genre:"R&B",energy:.52,dance:.56,valence:.42,acoustic:.10,tag:"soft obsession",color:"linear-gradient(135deg,#3b1525,#bd597b,#180b15)"},
+ {title:"Do I Wanna Know?",artist:"Arctic Monkeys",genre:"Rock",energy:.67,dance:.55,valence:.38,acoustic:.02,tag:"dangerous thoughts",color:"linear-gradient(135deg,#151515,#5d2538,#a0a0a5)"},
+ {title:"Good Days",artist:"SZA",genre:"R&B",energy:.45,dance:.63,valence:.61,acoustic:.22,tag:"healing, slowly",color:"linear-gradient(135deg,#b45a73,#5b3148,#1b1018)"},
+ {title:"Supercut",artist:"Lorde",genre:"Pop",energy:.80,dance:.72,valence:.62,acoustic:.03,tag:"cinematic nostalgia",color:"linear-gradient(135deg,#f08ba8,#7e2451,#21101d)"},
+ {title:"505",artist:"Arctic Monkeys",genre:"Indie",energy:.56,dance:.52,valence:.26,acoustic:.06,tag:"romantic delusion",color:"linear-gradient(135deg,#3e1d2a,#a17c84,#120d12)"},
+ {title:"The Hills",artist:"The Weeknd",genre:"R&B",energy:.79,dance:.58,valence:.22,acoustic:.01,tag:"villain origin story",color:"linear-gradient(135deg,#300d1c,#7f1c3a,#050507)"},
+ {title:"FE!N",artist:"Travis Scott",genre:"Hip-Hop",energy:.97,dance:.78,valence:.49,acoustic:.00,tag:"maximum chaos",color:"linear-gradient(135deg,#571c1c,#cf5d38,#14090b)"},
+ {title:"Nights",artist:"Frank Ocean",genre:"R&B",energy:.70,dance:.66,valence:.48,acoustic:.08,tag:"2am identity crisis",color:"linear-gradient(135deg,#3b1a2a,#a34462,#0b1018)"},
+ {title:"Dreams",artist:"Fleetwood Mac",genre:"Rock",energy:.58,dance:.67,valence:.73,acoustic:.10,tag:"romanticizing life",color:"linear-gradient(135deg,#a05a3d,#e4b08c,#3a1725)"},
+ {title:"505",artist:"Arctic Monkeys",genre:"Indie",energy:.56,dance:.52,valence:.26,acoustic:.06,tag:"romantic delusion",color:"linear-gradient(135deg,#3e1d2a,#a17c84,#120d12)"},
+ {title:"Until I Found You",artist:"Stephen Sanchez",genre:"Pop",energy:.39,dance:.45,valence:.80,acoustic:.58,tag:"hopeless romantic",color:"linear-gradient(135deg,#a43a54,#e5a6ad,#29121c)"},
+ {title:"Iktara",artist:"Kavita Seth, Amit Trivedi",genre:"Bollywood",energy:.43,dance:.49,valence:.67,acoustic:.50,tag:"soft nostalgia",color:"linear-gradient(135deg,#b25a48,#e9c18a,#3d1c2b)"},
+ {title:"Kho Gaye Hum Kahan",artist:"Jasleen Royal, Prateek Kuhad",genre:"Hindi Indie",energy:.42,dance:.55,valence:.44,acoustic:.30,tag:"city-night feelings",color:"linear-gradient(135deg,#29485a,#c26d81,#170e18)"},
+ {title:"Aaj Ki Raat",artist:"Madhubanti Bagchi, Sachin-Jigar",genre:"Bollywood",energy:.91,dance:.88,valence:.82,acoustic:.02,tag:"dress-up-and-dominate",color:"linear-gradient(135deg,#8c173b,#ed6b94,#25101a)"},
+ {title:"Levitating",artist:"Dua Lipa",genre:"Pop",energy:.87,dance:.83,valence:.91,acoustic:.01,tag:"hot-girl strut",color:"linear-gradient(135deg,#f08aa6,#8b53a6,#241020)"},
+ {title:"Numb",artist:"Linkin Park",genre:"Rock",energy:.90,dance:.50,valence:.30,acoustic:.01,tag:"rage release",color:"linear-gradient(135deg,#30343a,#8b273c,#08090b)"},
+ {title:"Sunflower",artist:"Post Malone, Swae Lee",genre:"Hip-Hop",energy:.50,dance:.76,valence:.91,acoustic:.06,tag:"easy-going glow",color:"linear-gradient(135deg,#e9b35e,#b95b4e,#341727)"},
+ {title:"Glue Song",artist:"beabadoobee",genre:"Indie",energy:.35,dance:.58,valence:.73,acoustic:.45,tag:"gentle delusion",color:"linear-gradient(135deg,#d98e9f,#8b536e,#24111c)"},
+ {title:"After Hours",artist:"The Weeknd",genre:"R&B",energy:.73,dance:.61,valence:.23,acoustic:.02,tag:"the plot thickens",color:"linear-gradient(135deg,#600f25,#b92b4f,#08070b)"},
+ {title:"Pink + White",artist:"Frank Ocean",genre:"R&B",energy:.46,dance:.61,valence:.73,acoustic:.15,tag:"golden-hour memory",color:"linear-gradient(135deg,#f0a5ba,#d5b8c8,#4a293c)"},
+ {title:"Starboy",artist:"The Weeknd, Daft Punk",genre:"Pop",energy:.83,dance:.68,valence:.49,acoustic:.01,tag:"villain with taste",color:"linear-gradient(135deg,#121212,#6e203d,#c8c4ca)"},
+ {title:"Tum Se Hi",artist:"Mohit Chauhan",genre:"Bollywood",energy:.47,dance:.56,valence:.77,acoustic:.20,tag:"old-school romance",color:"linear-gradient(135deg,#e4a56b,#8c4455,#24121b)"},
+ {title:"Agar Tum Saath Ho",artist:"Alka Yagnik, Arijit Singh",genre:"Bollywood",energy:.38,dance:.42,valence:.20,acoustic:.25,tag:"beautiful devastation",color:"linear-gradient(135deg,#4b2638,#b26d82,#130c12)"},
+ {title:"HUMBLE.",artist:"Kendrick Lamar",genre:"Hip-Hop",energy:.88,dance:.91,valence:.42,acoustic:.00,tag:"walk-in-like-you-own-it",color:"linear-gradient(135deg,#292929,#9d2345,#080808)"},
+ {title:"Midnight City",artist:"M83",genre:"Electronic",energy:.82,dance:.53,valence:.57,acoustic:.00,tag:"city lights blur",color:"linear-gradient(135deg,#1d244d,#e65b87,#090912)"},
+ {title:"A Walk",artist:"Tycho",genre:"Electronic",energy:.56,dance:.57,valence:.61,acoustic:.12,tag:"brain finally quiet",color:"linear-gradient(135deg,#28545c,#9a9aaf,#13101c)"},
+ {title:"The Night We Met",artist:"Lord Huron",genre:"Indie",energy:.25,dance:.31,valence:.18,acoustic:.66,tag:"missing a version of it",color:"linear-gradient(135deg,#202f3b,#70445b,#0b0e13)"},
+ {title:"Paint The Town Red",artist:"Doja Cat",genre:"Hip-Hop",energy:.82,dance:.86,valence:.70,acoustic:.02,tag:"unbothered and booked",color:"linear-gradient(135deg,#9e233f,#ed5d74,#220d17)"},
+ {title:"telepatía",artist:"Kali Uchis",genre:"Pop",energy:.48,dance:.65,valence:.69,acoustic:.15,tag:"flirty daydream",color:"linear-gradient(135deg,#b54c77,#6d315e,#180b15)"},
+ {title:"Kasoor",artist:"Prateek Kuhad",genre:"Hindi Indie",energy:.30,dance:.45,valence:.40,acoustic:.63,tag:"quiet feelings",color:"linear-gradient(135deg,#9e5e71,#e4c0bb,#25101b)"},
+ {title:"Ilahi",artist:"Arijit Singh",genre:"Bollywood",energy:.77,dance:.71,valence:.88,acoustic:.08,tag:"life is happening",color:"linear-gradient(135deg,#d9a454,#6b9b88,#24131b)"},
+ {title:"Bad Habit",artist:"Steve Lacy",genre:"R&B",energy:.62,dance:.69,valence:.63,acoustic:.05,tag:"text them? don't.",color:"linear-gradient(135deg,#c84f75,#5d2a62,#160c17)"},
+ {title:"Glimpse of Us",artist:"Joji",genre:"Pop",energy:.24,dance:.37,valence:.14,acoustic:.51,tag:"emotional damage, deluxe",color:"linear-gradient(135deg,#9c7a86,#463246,#100b12)"},
+ {title:"Everybody Wants to Rule the World",artist:"Tears for Fears",genre:"Pop",energy:.72,dance:.64,valence:.72,acoustic:.04,tag:"nostalgic night drive",color:"linear-gradient(135deg,#1b4a55,#d5a37c,#21101a)"},
+ {title:"Borderline",artist:"Tame Impala",genre:"Psychedelic",energy:.71,dance:.76,valence:.66,acoustic:.02,tag:"floating out of reality",color:"linear-gradient(135deg,#ec8f71,#b63c68,#211025)"},
+ {title:"Raatan Lambiyan",artist:"Jubin Nautiyal, Asees Kaur",genre:"Bollywood",energy:.53,dance:.61,valence:.82,acoustic:.19,tag:"rom-com montage",color:"linear-gradient(135deg,#e2a2b5,#bc6a86,#271323)"},
+ {title:"Lose Yourself",artist:"Eminem",genre:"Hip-Hop",energy:.96,dance:.68,valence:.56,acoustic:.01,tag:"lock in, no excuses",color:"linear-gradient(135deg,#2e2e35,#ad3d55,#0c0c10)"},
+ {title:"Weightless",artist:"Marconi Union",genre:"Ambient",energy:.10,dance:.18,valence:.35,acoustic:.88,tag:"brain off, breathe",color:"linear-gradient(135deg,#435b67,#b7a6b8,#12141d)"}
+];
+const moods={
+ "Midnight drive":{v:[.68,.64,.40,.20],line:"Streetlights, soft thoughts, main-character energy."},
+ "Villain era":{v:[.91,.76,.42,.04],line:"Boundaries up. Standards higher. Soundtrack louder."},
+ "Delulu in love":{v:[.52,.68,.80,.32],line:"Delusion is free; the playlist is immaculate."},
+ "Healing era":{v:[.32,.45,.61,.75],line:"Soft reset. No rush. Just becoming."},
+ "Main character":{v:[.82,.83,.84,.08],line:"The camera is on you. Act accordingly."},
+ "Gym rage":{v:[.98,.84,.63,.02],line:"PR energy. Absolutely no skips."},
+ "Soft girl hours":{v:[.24,.44,.72,.88],line:"Gentle with yourself, always."},
+ "Cry in the club":{v:[.56,.62,.17,.25],line:"Sad bangers only. We contain multitudes."},
+ "Choose my own vibe":{v:[.60,.60,.60,.40],line:"Unclassifiable. Iconic. Your own frequency."}
+};
+const featureNames=["energy","dance","valence","acoustic"];
+let currentResults=[];
+function cosine(a,b){let dot=0,na=0,nb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return dot/(Math.sqrt(na)*Math.sqrt(nb)||1)}
+function getFavs(){try{return JSON.parse(localStorage.getItem("afm-favorites")||"[]")}catch(e){return []}}
+function setFavs(x){localStorage.setItem("afm-favorites",JSON.stringify(x))}
+function isFav(s){return getFavs().some(f=>f.title===s.title&&f.artist===s.artist)}
+function toggleFav(title,artist){let fav=getFavs(),idx=fav.findIndex(f=>f.title===title&&f.artist===artist);if(idx>=0){fav.splice(idx,1);notify("Removed from your rotation.")}else{fav.push({title,artist});notify("Saved for the plot ♡")}setFavs(fav);renderTracks();renderFavorites()}
+function notify(t){let el=document.getElementById("toast");el.textContent=t;el.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.style.display="none",2100)}
+function getMood(){return document.getElementById("mood").value}
+function getScore(s,mood,energy){let target=moods[mood].v;let vec=[s.energy,s.dance,s.valence,s.acoustic];let moodScore=(cosine(vec,target)+1)/2;let energyScore=1-Math.abs(s.energy-energy/100);return .78*moodScore+.22*energyScore}
+function renderTracks(){
+ const mood=getMood(),genre=document.getElementById("genre").value,energy=Number(document.getElementById("energy").value);
+ let list=songs.map(s=>({...s,score:getScore(s,mood,energy)}));
+ if(genre!=="All genres")list=list.filter(s=>s.genre===genre);
+ list.sort((a,b)=>b.score-a.score);currentResults=list.slice(0,9);
+ document.getElementById("mixTitle").textContent=mood+", after dark.";
+ document.getElementById("mixSub").textContent=moods[mood].line;
+ document.getElementById("resultCount").textContent=currentResults.length+" TRACKS";
+ document.getElementById("shareMood").textContent=mood.toUpperCase();
+ document.getElementById("shareText").textContent=moods[mood].line;
+ const container=document.getElementById("tracks");container.innerHTML="";
+ if(!currentResults.length){container.innerHTML='<div class="empty">No tracks in this genre yet. Try All genres ✦</div>';return}
+ currentResults.forEach((s,i)=>{
+  const card=document.createElement("article");card.className="track";
+  const score=Math.round(s.score*100);
+  const query=encodeURIComponent(s.title+" "+s.artist+" official audio");
+  card.innerHTML=`<div class="cover" style="--cover:${s.color}"><span class="cover-letter">${String(i+1).padStart(2,"0")}</span><span class="cover-tag">${s.tag}</span></div>
+  <div class="track-top"><div><h3>${escapeHTML(s.title)}</h3><div class="artist">${escapeHTML(s.artist)}</div></div><span class="genre">${escapeHTML(s.genre)}</span></div>
+  <div class="match"><span>${score}% vibe similarity*</span><div class="bar"><span style="width:${score}%"></span></div></div>
+  <div class="track-actions"><a class="btn" href="https://www.youtube.com/results?search_query=${query}" target="_blank" rel="noopener">▶ LISTEN</a><button class="btn secondary heart" aria-label="Toggle favorite" title="Save track" onclick="toggleFav(${JSON.stringify(s.title)},${JSON.stringify(s.artist)})">${isFav(s)?"♥":"♡"}</button></div>`;
+  container.appendChild(card);
+ });
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderFavorites(){const box=document.getElementById("favorites"),fav=getFavs();box.innerHTML="";if(!fav.length){box.innerHTML='<div style="color:var(--muted);font-size:12px;padding:10px 0">No saved tracks yet. Tap ♡ on a song to start your rotation.</div>';return}fav.forEach(s=>{const row=document.createElement("div");row.className="fav";row.innerHTML=`<span><strong>${escapeHTML(s.title)}</strong><br><span style="color:var(--muted)">${escapeHTML(s.artist)}</span></span><button aria-label="Remove favorite" onclick="toggleFav(${JSON.stringify(s.title)},${JSON.stringify(s.artist)})">×</button>`;box.appendChild(row)})}
+function setRandomMood(){const opts=Object.keys(moods);document.getElementById("mood").value=opts[Math.floor(Math.random()*opts.length)];document.getElementById("genre").value="All genres";renderTracks();document.getElementById("discover").scrollIntoView({behavior:"smooth"})}
+function resetFilters(){document.getElementById("mood").value="Midnight drive";document.getElementById("genre").value="All genres";document.getElementById("energy").value=55;document.getElementById("energyText").textContent="55%";renderTracks()}
+function copyMood(){const text=`AFTERHOURS FM ✦\nMy current era: ${getMood()}\n${moods[getMood()].line}\nFind your soundtrack.`;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>notify("Vibe copied. Go be iconic.")).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
+function fallbackCopy(text){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");notify("Vibe copied. Go be iconic.")}catch(e){notify("Copy unavailable — select the mood card text instead.")}ta.remove()}
+function setup(){const genres=[...new Set(songs.map(s=>s.genre))].sort();const select=document.getElementById("genre");genres.forEach(g=>{let o=document.createElement("option");o.textContent=g;select.appendChild(o)});const chips=document.getElementById("moodChips");Object.keys(moods).forEach(m=>{let b=document.createElement("button");b.className="mood-chip"+(m===getMood()?" active":"");b.textContent=m;b.onclick=()=>{document.getElementById("mood").value=m;document.querySelectorAll(".mood-chip").forEach(x=>x.classList.toggle("active",x===b));renderTracks()};chips.appendChild(b)});document.getElementById("mood").addEventListener("change",()=>{document.querySelectorAll(".mood-chip").forEach(b=>b.classList.toggle("active",b.textContent===getMood()))});renderTracks();renderFavorites()}
+setup();
+</script>
+</body>
+</html>
